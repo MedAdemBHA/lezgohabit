@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ExploreAsGuest } from "@/components/lezgo/guest";
+import { DEFAULT_SHARE_DESCRIPTION, DEFAULT_SHARE_TITLE, pageHead } from "@/lib/page-head";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -37,17 +38,12 @@ export const Route = createFileRoute("/auth")({
     const next = nextFromSearch(search);
     return next ? { next } : {};
   },
-  head: () => ({
-    meta: [
-      { title: "Sign in · lezgo" },
-      { name: "description", content: "Sign in to start a challenge on lezgo." },
-      { property: "og:title", content: "Sign in · lezgo" },
-      { property: "og:description", content: "Start a challenge on lezgo." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "robots", content: "noindex, nofollow" },
-    ],
-  }),
+  head: () => {
+    // A shared sign-in link should sell the app, not say "Sign in": the preview uses the home card,
+    // while the browser tab still reads "Sign in". Stays noindex.
+    const head = pageHead(DEFAULT_SHARE_TITLE, DEFAULT_SHARE_DESCRIPTION);
+    return { ...head, meta: [{ title: "Sign in · lezgo" }, ...head.meta.slice(1)] };
+  },
   component: AuthPage,
 });
 
@@ -88,7 +84,6 @@ function AuthPage() {
   const toAdmin = next?.startsWith("/admin") ?? false;
   // Email links are off for players unless enabled; the admin sign-in always offers them.
   const emailEnabled = publicEmailSignIn || toAdmin;
-  const [adult, setAdult] = useState(false);
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [emailError, setEmailError] = useState<
@@ -210,7 +205,7 @@ function AuthPage() {
   }
 
   async function google() {
-    if (!adult || busy) return;
+    if (busy) return;
     setBusy(true);
     setReturnError(null);
     sessionStorage.removeItem(LEGACY_WRAPPED_SIGN_IN);
@@ -233,7 +228,7 @@ function AuthPage() {
   async function magic(e: React.FormEvent) {
     e.preventDefault();
     const address = email.trim();
-    if (!address || !adult || busy) return;
+    if (!address || busy) return;
     setEmailError(null);
     setReturnError(null);
     setBusy(true);
@@ -396,27 +391,13 @@ function AuthPage() {
       )}
       {!user && (
         <div className="login-actions">
-          <label className="flex min-h-11 items-center gap-3 text-[14px] font-bold">
-            <input
-              type="checkbox"
-              checked={adult}
-              onChange={(e) => setAdult(e.target.checked)}
-              className="size-5 accent-ink"
-            />
-            {t("batch9.adult")}
-          </label>
-          {!adult && (
-            <p id="adult-hint" className="text-[13px] font-semibold text-design-muted">
-              {t("flows.adultRequired")}
-            </p>
-          )}
           <StickerButton
             block
             variant="secondary"
             className="google-button"
             onClick={() => void google()}
-            disabled={busy || !adult}
-            aria-describedby={adult ? undefined : "adult-hint"}
+            disabled={busy}
+            aria-describedby="adult-notice"
           >
             <GoogleG />
             {t("auth.google")}
@@ -427,13 +408,16 @@ function AuthPage() {
               variant="ghost"
               className="email-button"
               onClick={() => setEmailOpen(true)}
-              disabled={busy || !adult}
-              aria-describedby={adult ? undefined : "adult-hint"}
+              disabled={busy}
+              aria-describedby="adult-notice"
             >
               <Mail size={20} strokeWidth={2.5} />
               {t("design.email")}
             </StickerButton>
           )}
+          <p id="adult-notice" className="text-center text-[13px] font-semibold text-design-muted">
+            {t("flows.adultNotice")}
+          </p>
           {toAdmin && (
             <Link to="/auth" className="min-h-11 self-center p-2 text-sm font-extrabold underline">
               {t("auth.playerSignIn")}
@@ -497,7 +481,7 @@ function AuthPage() {
                 {t(emailError)}
               </p>
             )}
-            <StickerButton block type="submit" disabled={busy || !adult}>
+            <StickerButton block type="submit" disabled={busy}>
               {t(busy ? "common.loading" : "design.email")}
             </StickerButton>
           </form>
