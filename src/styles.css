@@ -1278,3 +1278,5 @@
   background:repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in oklab, var(--ink) 12%, transparent) 4px 6px);
   color:color-mix(in oklab, var(--muted-foreground) 55%, transparent);
 }
+/* Invite headings: balance long names across lines (no lone "1" on the last line). */
+.challenge-public h1 { text-wrap: balance; }
