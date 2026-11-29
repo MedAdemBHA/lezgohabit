@@ -785,7 +785,8 @@ function Today() {
               <div className="streak-pill">
                 <TodayFlame />
                 <span>
-                  <Num>{score?.streak ?? 0}</Num> {t("todayDesign.days")} ·{" "}
+                  <Num>{score?.streak ?? 0}</Num>{" "}
+                  {t("todayDesign.days", { count: score?.streak ?? 0 })} ·{" "}
                   {t("ux.streakBonus", {
                     m: formatNumber(Number(score?.multiplier ?? 1), i18n.language, {
                       maximumFractionDigits: 2,

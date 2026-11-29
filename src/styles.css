@@ -284,8 +284,9 @@
 .today-habit.is-done { background:color-mix(in srgb, var(--habit-color,var(--lime)) 24%, var(--card)); }
 .today-habit:disabled { opacity:.75; cursor:default; }
 .today-habit:focus-visible { outline-offset:-3px; }
-.habit-icon-box { display:grid; place-items:center; width:40px; height:40px; flex-shrink:0; border-radius:12px; background:var(--habit-color,var(--lime)); }
-.habit-icon-box svg [fill]:not([fill="none"]):not([fill="var(--ink)"]) { fill:var(--card); }
+/* Habit drawings keep their own sticker colours on a soft tint of the habit colour. */
+.habit-icon-box { display:grid; place-items:center; width:40px; height:40px; flex-shrink:0; border-radius:12px; background:color-mix(in oklab, var(--habit-color,var(--lime)) 30%, var(--card)); border:1.5px solid var(--ink); }
+.habit-icon-box svg { width:30px; height:30px; }
 .habit-top-end { display:flex; align-items:center; gap:6px; flex-shrink:0; }
 .habit-points { color:var(--color-design-muted); font-size:11px; font-weight:800; }
 .habit-check { width:31px; height:31px; display:grid; place-items:center; border:1.5px solid var(--ink); border-radius:50%; background:var(--card); flex-shrink:0; }
@@ -1270,3 +1271,10 @@
 .crew-status-list li[data-state=done] .crew-status-name small { color:var(--ink); }
 .crew-status-list li[data-state=idle] .crew-status-name small { color:var(--muted-foreground); }
 .crew-status-nudged { font-size:12px; font-weight:700; color:var(--muted-foreground); }
+
+/* Days before the player joined: hatched, clearly different from days still to come. */
+.season-square[data-state='before'], .trail-tile[data-state=before], .trail-legend i[data-state=before] {
+  opacity:1; border-style:solid; border-color:color-mix(in oklab, var(--ink) 18%, transparent);
+  background:repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in oklab, var(--ink) 12%, transparent) 4px 6px);
+  color:color-mix(in oklab, var(--muted-foreground) 55%, transparent);
+}

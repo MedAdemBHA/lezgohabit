@@ -364,7 +364,7 @@ function Ranks() {
                   </Num>{" "}
                   {t("common.pts")}
                 </p>
-                <p>{t("socialDesign.streakStat", { n: sel.streak })}</p>
+                <p>{t("socialDesign.streakStat", { n: sel.streak, count: sel.streak })}</p>
                 <p>
                   {t("ux.goodDays", {
                     done: formatNumber(sel.completed_days ?? 0, i18n.language),
