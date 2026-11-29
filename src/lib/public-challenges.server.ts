@@ -77,6 +77,11 @@ export type CrewInvitePreview = {
   ends_on: string;
   full: boolean;
   ended: boolean;
+  /** Teams (0088): member count, size and shared habits. Never member names (public page). */
+  members?: number;
+  max_members?: number;
+  team_type?: string | null;
+  habits?: { key: string; name: Record<string, string>; target: number; unit: string | null }[];
 };
 
 export async function getCrewInvitePreview(code: string): Promise<CrewInvitePreview | null> {

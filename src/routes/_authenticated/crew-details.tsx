@@ -1,4 +1,6 @@
 import { ManageCommunity } from "@/components/lezgo/community/moderation";
+import { teamSummaryQuery } from "@/lib/teams";
+import { TeamPanel } from "@/components/lezgo/team/team-panel";
 import { useRankVisibility } from "@/lib/rank-thresholds";
 import { moderationAccess } from "@/lib/event-data";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
@@ -22,6 +24,7 @@ export const Route = createFileRoute("/_authenticated/crew-details")({
 function CrewDetailsPage() {
   const { t, i18n } = useTranslation();
   const { uid, season, profile } = useBase();
+  const team = useQuery(teamSummaryQuery(uid, season?.id ?? ""));
   const ranks = useRankVisibility(uid, season?.id ?? "", profile?.country_code);
   const qc = useQueryClient();
   const navigate = useNavigate();
@@ -98,6 +101,7 @@ function CrewDetailsPage() {
       ) : (
         <>
           <h1 className="crew-name">{data.crew.name}</h1>
+          {team.data && <TeamPanel summary={team.data} />}
           {access.data && season && <ManageCommunity season={season.id} crew={id} />}
           <div className="flex flex-wrap gap-2">
             {ranks.country && ranks.crew ? (
