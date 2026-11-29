@@ -321,7 +321,7 @@ function ProfileExample() {
           <bdi>Nour</bdi>
           <p>
             <Flame size={15} aria-hidden="true" />
-            {t("socialDesign.streakStat", { n: formatNumber(3, i18n.language) })}
+            {t("socialDesign.streakStat", { n: formatNumber(3, i18n.language), count: 3 })}
           </p>
         </div>
         <button

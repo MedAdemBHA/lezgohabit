@@ -1,12 +1,12 @@
 import { ManageCommunity } from "@/components/lezgo/community/moderation";
-import { BuddyIcon, FirstGoIcon, PerfectIcon, WinsIcon } from "@/components/icons/feature-icons";
+import { BuddyIcon, CompassIcon, FirstGoIcon, PerfectIcon, WinsIcon } from "@/components/icons/feature-icons";
 import { StickerLoading } from "@/components/lezgo/launch/loading";
 import { pageHead } from "@/lib/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, Settings, Upload, ChevronDown, ChevronRight } from "lucide-react";
+import { Settings, Upload, ChevronDown, ChevronRight } from "lucide-react";
 import { toast } from "sonner";
 import { Compose } from "@/components/lezgo/community/compose";
 import { AppShell } from "@/components/lezgo/app-shell";
@@ -17,6 +17,8 @@ import { FittedLabel } from "@/components/lezgo/fitted-label";
 import { useHabitStatLabel } from "@/components/lezgo/habit-stat";
 import { habitsQuery, scoresQuery, useBase } from "@/lib/data";
 import { useFeature } from "@/lib/features";
+import { templatesQuery } from "@/lib/data";
+import { unitLabel } from "@/lib/habits";
 import { buddyQuery, countryName, countryWhere, summaryQuery } from "@/lib/community-data";
 import { challengePulseQuery } from "@/lib/feed-data";
 import { COUNTRY_RANK_MIN_PLAYERS } from "@/lib/challenge-plan";
@@ -129,6 +131,11 @@ function ProfilePage() {
     enabled: !!uid && !!season && buddiesOn,
   });
   const statLabel = useHabitStatLabel(q.data?.stat);
+  const templates = useQuery(templatesQuery);
+  const statUnit =
+    q.data?.stat?.kind === "count"
+      ? templates.data?.find((tpl) => tpl.key === q.data?.stat?.key)?.unit
+      : null;
   const shareStat = useHabitStatLabel(shareQ.data?.stat);
   if (!profile)
     return (
@@ -218,75 +225,58 @@ function ProfilePage() {
     );
   if (!season)
     return (
-      <AppShell todayLayout>
-        <div className="flex items-center justify-between">
-          <Link to="/today">
-            <StickerButton variant="secondary" className="habit-back" aria-label={t("common.back")}>
-              <ArrowLeft size={22} className="rtl:-scale-x-100" />
-            </StickerButton>
+      // Same header and tools as the active Me, with one clear next step instead of a button stack.
+      <AppShell
+        title={t("nav.me")}
+        actions={
+          <Link to="/settings" className="app-icon-button" aria-label={t("common.settings")}>
+            <Settings size={20} aria-hidden="true" />
           </Link>
-          <Link to="/settings">
-            <StickerButton
-              variant="secondary"
-              className="habit-back"
-              aria-label={t("common.settings")}
-            >
-              <Settings size={22} />
-            </StickerButton>
-          </Link>
-        </div>
-        <div className="profile-header mt-3">
+        }
+      >
+        <div className="profile-header">
           <Avatar
             id={profile.id}
             name={profile.display_name}
             url={profile.avatar_url}
-            size={84}
-            className="border-[3px] bg-yellow text-[40px]"
+            size={72}
+            className="border-[3px] bg-yellow text-[34px]"
           />
           <div className="min-w-0 flex-1">
-            <h1 className="profile-name">{profile.display_name}</h1>
-            <p className="text-[16px] font-semibold text-design-muted">
+            <h2 className="profile-name">{profile.display_name}</h2>
+            <p className="text-[15px] font-semibold text-design-muted">
               <bdi dir="ltr">@{profile.handle}</bdi>
             </p>
           </div>
         </div>
-        <h2 className="mt-4 text-[22px] font-extrabold">{t("challengeHistory.title")}</h2>
-        <p className="text-[15px] font-semibold">{t("challengeHistory.noActive")}</p>
-        <Link to="/challenges" search={{ season: "" }} className="mt-3 block">
-          <StickerButton block variant="lime">
+        <section className="app-surface space-y-3 p-4">
+          <CompassIcon size={36} />
+          <h2 className="app-section-title">{t("challengeHistory.noActive")}</h2>
+          <p className="text-[15px] font-semibold">{t("challengeHistory.noActiveBody")}</p>
+          <Link to="/start" className="block">
+            <StickerButton block variant="lime">
+              {t("challengeHistory.pickNext")}
+            </StickerButton>
+          </Link>
+          <Link to="/challenges" search={{ season: "" }} className="app-row-link">
             {t("challengeHistory.openHistory")}
-          </StickerButton>
-        </Link>
-        <Link to="/start" className="mt-3 block">
-          <StickerButton block variant="secondary">
-            {t("challengeHistory.pickNext")}
-          </StickerButton>
-        </Link>
-        <Link to="/create-challenge" className="mt-3 block">
-          <StickerButton block variant="secondary">
-            {t("batch6.create")}
-          </StickerButton>
-        </Link>
+            <ChevronRight size={18} className="rtl:-scale-x-100" aria-hidden="true" />
+          </Link>
+        </section>
         {creatorPanel}
-        {(liftOn || bossOn) && (
-          <div className="mt-3 grid grid-cols-2 gap-3">
-            {liftOn && (
-              <Link to="/lift">
-                <StickerButton block variant="secondary">
-                  {t("design.lift")}
-                </StickerButton>
-              </Link>
-            )}
-            {bossOn && (
-              <Link to="/boss">
-                <StickerButton block variant="secondary">
-                  {t("design.boss")}
-                </StickerButton>
-              </Link>
-            )}
+        <details className="app-disclosure">
+          <summary>
+            {t("appRefresh.profileTools")}
+            <ChevronDown size={20} aria-hidden="true" />
+          </summary>
+          <div className="profile-tools">
+            {!creatorPanel && <Link to="/create-challenge">{t("batch6.create")}</Link>}
+            {liftOn && <Link to="/lift">{t("design.lift")}</Link>}
+            {bossOn && <Link to="/boss">{t("design.boss")}</Link>}
+            <AppTourButton />
+            {profile.is_admin && <Link to="/admin">{t("admin.title")}</Link>}
           </div>
-        )}
-        <AppTourButton className="self-start" />
+        </details>
       </AppShell>
     );
   const data = q.data;
@@ -315,15 +305,26 @@ function ProfilePage() {
   }
   const stats = [
     { key: "points", value: data?.points, label: t("socialDesign.seasonPts") },
+    // A country rank only means something with 10+ players; until then show good days.
+    data?.rank && countryReady
+      ? {
+          key: "country",
+          value: `#${formatNumber(data.rank, i18n.language)}`,
+          label: t("socialDesign.rankLabel", {
+            country,
+            where: countryWhere(profile.country_code, i18n.language),
+          }),
+        }
+      : { key: "good", value: joinEntry?.completed_days ?? 0, label: t("ux.goodDaysStat") },
     {
-      key: "country",
-      value: data?.rank && countryReady ? `#${formatNumber(data.rank, i18n.language)}` : undefined,
-      label: t("socialDesign.rankLabel", {
-        country,
-        where: countryWhere(profile.country_code, i18n.language),
-      }),
+      key: "habit",
+      // "29 pages", not a bare "29": the unit says what was counted.
+      value:
+        data?.stat?.value != null && statUnit
+          ? `${formatNumber(data.stat.value, i18n.language)} ${unitLabel(t, statUnit)}`
+          : data?.stat?.value,
+      label: statLabel,
     },
-    { key: "habit", value: data?.stat?.value, label: statLabel },
   ];
   return (
     <AppShell
@@ -364,7 +365,10 @@ function ProfilePage() {
         <div className="profile-pass-meta">
           <span>
             <StreakIcon size={18} />
-            {t("socialDesign.streakStat", { n: formatNumber(data?.streak ?? 0, i18n.language) })}
+            {t("socialDesign.streakStat", {
+              n: formatNumber(data?.streak ?? 0, i18n.language),
+              count: data?.streak ?? 0,
+            })}
           </span>
           {data?.crew && (
             <Link to="/crew-details">
@@ -519,7 +523,7 @@ function ProfilePage() {
               {t("batch6.wrapped")}
             </Link>
           )}
-          <Link to="/create-challenge">{t("batch6.create")}</Link>
+          {!creatorPanel && <Link to="/create-challenge">{t("batch6.create")}</Link>}
           {liftOn && <Link to="/lift">{t("design.lift")}</Link>}
           {bossOn && <Link to="/boss">{t("design.boss")}</Link>}
           <AppTourButton />
@@ -562,7 +566,10 @@ function ProfilePage() {
             <Num>{shareQ.data?.points ?? "—"}</Num> {t("socialDesign.seasonPts")}
           </p>
           <p className="font-bold">
-            {t("socialDesign.streakStat", { n: shareQ.data?.streak ?? 0 })}
+            {t("socialDesign.streakStat", {
+              n: shareQ.data?.streak ?? 0,
+              count: shareQ.data?.streak ?? 0,
+            })}
           </p>
           {shareQ.data?.stat && (
             <p className="mt-2">
