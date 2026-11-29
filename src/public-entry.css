@@ -146,6 +146,9 @@
 
 .home-masthead {
   display: grid;
+  /* One column that never grows past the screen: an unbreakable headline must shrink to fit
+     (FitHeading measures the heading's width), not widen the grid and get cropped. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 23px;
   padding-block: 30px 32px;
 }
