@@ -129,16 +129,15 @@ function ChallengesPage() {
               label={t("challengeHistory.perfectDays")}
               value={<Num>{selected.perfect_days}</Num>}
             />
-            <Stat
-              icon={<Trophy size={18} />}
-              label={t("challengeHistory.rank")}
-              value={
-                selected.rank &&
-                (selected.kind === "official" ? selectedRanks.country : selectedRanks.challenge)
-                  ? `#${selected.rank}`
-                  : "—"
-              }
-            />
+            {/* No rank tile at all when a rank would say nothing (too few players). */}
+            {!!selected.rank &&
+              (selected.kind === "official" ? selectedRanks.country : selectedRanks.challenge) && (
+                <Stat
+                  icon={<Trophy size={18} />}
+                  label={t("challengeHistory.rank")}
+                  value={`#${selected.rank}`}
+                />
+              )}
           </section>
 
           <section className="mt-4 space-y-2">

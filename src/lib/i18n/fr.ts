@@ -281,7 +281,7 @@ export const fr: Dict = {
   },
   ranks: {
     tunisia: "Tunisie", world: "Monde", crews: "Crews", today: "Aujourd’hui", week: "Semaine", season: "Saison",
-    empty: "Pas encore de scores. Sois le premier.", you: "Toi", members: "{{n}} membres", next: "Prochaine étape : valide pour grimper", noCrew: "Rejoins ou trouve un crew pour voir ce classement.", privateChallenge: "Les défis personnels restent privés. Pas de classement public.", myCrew: "Mon crew",
+    empty: "Pas encore de scores. Sois le premier.", you: "Toi", members_one: "{{n}} membre", members: "{{n}} membres", next: "Prochaine étape : valide pour grimper", noCrew: "Rejoins ou trouve un crew pour voir ce classement.", privateChallenge: "Les défis personnels restent privés. Pas de classement public.", myCrew: "Mon crew",
   },
   crew: {
     rankLocked: "Classement dès 3 équipes · invite tes potes",

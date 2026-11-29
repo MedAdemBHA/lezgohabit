@@ -49,6 +49,7 @@ export function TodayScoreCard({
               : t("ux.habitsDone", {
                   done: formatNumber(done, i18n.language),
                   total: formatNumber(habits.length, i18n.language),
+                  count: habits.length,
                 })}
           </p>
           <div className="habit-progress" aria-hidden="true">

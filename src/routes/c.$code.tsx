@@ -107,7 +107,7 @@ function Invite() {
           <h1>{challenge.name}</h1>
           <p>{t("batch6.days", { n: challenge.days })} · {formatDayMonth(challenge.starts_on, lang)} – {formatDayMonth(challenge.ends_on, lang)}</p>
           <p>{t("batch6.creatorLabel", { name: challenge.creator.startsWith("@") ? challenge.creator : `@${challenge.creator}` })}</p>
-          <Num>{t("batch6.members", { n: challenge.members })}</Num>
+          <Num>{t("batch6.members", { n: challenge.members, count: challenge.members })}</Num>
           <div className="challenge-preview-habits">
             {challenge.habits.map((habit) => <article key={habit.key} className="sticker rounded-[14px] bg-card p-3 text-start">
               <strong>{loc(habit.name, lang)}</strong>

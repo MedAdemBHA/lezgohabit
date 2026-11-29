@@ -420,7 +420,7 @@ function RankRow({ row, onClick }: { row: RankRowData; onClick: () => void }) {
         <span className="rank-name block truncate">{row.display_name}</span>
         <span className="rank-sub block truncate">
           {row.members != null
-            ? t("ranks.members", { n: row.members })
+            ? t("ranks.members", { n: row.members, count: row.members })
             : t("ux.goodDays", {
                 done: formatNumber(row.completed_days ?? 0, i18n.language),
                 played: formatNumber(row.elapsed_days ?? 0, i18n.language),

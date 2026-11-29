@@ -280,7 +280,7 @@ export const en = {
   },
   ranks: {
     tunisia: "Tunisia", world: "World", crews: "Crews", today: "Today", week: "Week", season: "Season",
-    empty: "No scores yet. Be the first.", you: "You", members: "{{n}} members", next: "Next: log a go to climb", noCrew: "Join or find a crew to see this board.", privateChallenge: "Personal challenges stay private. There is no public board.", myCrew: "My crew",
+    empty: "No scores yet. Be the first.", you: "You", members_one: "{{n}} member", members: "{{n}} members", next: "Next: log a go to climb", noCrew: "Join or find a crew to see this board.", privateChallenge: "Personal challenges stay private. There is no public board.", myCrew: "My crew",
   },
   crew: {
     rankLocked: "Ranks unlock with 3 crews · invite friends",

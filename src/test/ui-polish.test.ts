@@ -25,3 +25,26 @@ describe("UI polish", () => {
     expect(src).toMatch(/!creatorPanel && <Link to="\/create-challenge">/);
   });
 });
+
+describe("one of something is singular everywhere", () => {
+  const en = i18n.getFixedT("en");
+  const fr = i18n.getFixedT("fr");
+  const ar = i18n.getFixedT("ar");
+  it.each([
+    ["batch8.away", { n: 1, count: 1 }, "1 day away", "Dans 1 jour"],
+    ["batch8.finish", { n: 1, count: 1 }, "Finish strong — 1 day left", "Finis fort — encore 1 jour"],
+    ["batch8.riskTitle", { n: 1, count: 1 }, "1 habit left.", "Encore 1 habitude."],
+    ["batch6.members", { n: 1, count: 1 }, "1 member", "1 membre"],
+    ["ranks.members", { n: 1, count: 1 }, "1 member", "1 membre"],
+  ])("%s", (key, opts, enOne, frOne) => {
+    expect(en(key, opts)).toBe(enOne);
+    expect(fr(key, opts)).toBe(frOne);
+    expect(en(key, { ...opts, n: 3, count: 3 })).not.toBe(enOne);
+  });
+  it("no '(s)' shortcuts and Arabic singular for one", () => {
+    expect(en("batch8.behind", { handle: "@sami", n: 1, count: 1 })).toBe("@sami is 1 day behind.");
+    expect(en("batch8.behind", { handle: "@sami", n: 2, count: 2 })).toBe("@sami is 2 days behind.");
+    expect(ar("batch8.riskTitle", { n: 1, count: 1 })).toBe("بقيت عادة واحدة.");
+    expect(en("ux.habitsDone", { done: 0, total: 1, count: 1 })).toBe("0 of 1 habit today");
+  });
+});
