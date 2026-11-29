@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate, useRouter } from "@tanstack/react-router";
+import { TeamCta } from "@/components/lezgo/team-cta";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -327,6 +328,7 @@ function StartPage() {
                 </div>
                 <InviteCodeButton lang={lang} onSubmit={enterCode} />
               </section>
+              {user && <TeamCta />}
               {invite.isLoading && (
                 <p role="status" className="font-semibold">
                   {t("common.loading")}

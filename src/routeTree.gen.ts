@@ -34,6 +34,7 @@ import { Route as AuthenticatedScoringRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedSeasonsRouteImport } from './routes/_authenticated/seasons'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedSmallWinsRouteImport } from './routes/_authenticated/small-wins'
+import { Route as AuthenticatedTeamNewRouteImport } from './routes/_authenticated/team-new'
 import { Route as AuthenticatedTodayRouteImport } from './routes/_authenticated/today'
 import { Route as AuthenticatedTrailRouteImport } from './routes/_authenticated/trail'
 import { Route as AuthenticatedWrappedRouteImport } from './routes/_authenticated/wrapped'
@@ -168,6 +169,11 @@ const AuthenticatedSmallWinsRoute = AuthenticatedSmallWinsRouteImport.update({
   path: '/small-wins',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedTeamNewRoute = AuthenticatedTeamNewRouteImport.update({
+  id: '/team-new',
+  path: '/team-new',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedTodayRoute = AuthenticatedTodayRouteImport.update({
   id: '/today',
   path: '/today',
@@ -229,6 +235,7 @@ export interface FileRoutesByFullPath {
   '/seasons': typeof AuthenticatedSeasonsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/small-wins': typeof AuthenticatedSmallWinsRoute
+  '/team-new': typeof AuthenticatedTeamNewRoute
   '/today': typeof AuthenticatedTodayRoute
   '/trail': typeof AuthenticatedTrailRoute
   '/wrapped': typeof AuthenticatedWrappedRoute
@@ -262,6 +269,7 @@ export interface FileRoutesByTo {
   '/seasons': typeof AuthenticatedSeasonsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/small-wins': typeof AuthenticatedSmallWinsRoute
+  '/team-new': typeof AuthenticatedTeamNewRoute
   '/today': typeof AuthenticatedTodayRoute
   '/trail': typeof AuthenticatedTrailRoute
   '/wrapped': typeof AuthenticatedWrappedRoute
@@ -297,6 +305,7 @@ export interface FileRoutesById {
   '/_authenticated/seasons': typeof AuthenticatedSeasonsRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/small-wins': typeof AuthenticatedSmallWinsRoute
+  '/_authenticated/team-new': typeof AuthenticatedTeamNewRoute
   '/_authenticated/today': typeof AuthenticatedTodayRoute
   '/_authenticated/trail': typeof AuthenticatedTrailRoute
   '/_authenticated/wrapped': typeof AuthenticatedWrappedRoute
@@ -332,6 +341,7 @@ export interface FileRouteTypes {
     | '/seasons'
     | '/settings'
     | '/small-wins'
+    | '/team-new'
     | '/today'
     | '/trail'
     | '/wrapped'
@@ -365,6 +375,7 @@ export interface FileRouteTypes {
     | '/seasons'
     | '/settings'
     | '/small-wins'
+    | '/team-new'
     | '/today'
     | '/trail'
     | '/wrapped'
@@ -399,6 +410,7 @@ export interface FileRouteTypes {
     | '/_authenticated/seasons'
     | '/_authenticated/settings'
     | '/_authenticated/small-wins'
+    | '/_authenticated/team-new'
     | '/_authenticated/today'
     | '/_authenticated/trail'
     | '/_authenticated/wrapped'
@@ -597,6 +609,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSmallWinsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/team-new': {
+      id: '/_authenticated/team-new'
+      path: '/team-new'
+      fullPath: '/team-new'
+      preLoaderRoute: typeof AuthenticatedTeamNewRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/today': {
       id: '/_authenticated/today'
       path: '/today'
@@ -670,6 +689,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedSeasonsRoute: typeof AuthenticatedSeasonsRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedSmallWinsRoute: typeof AuthenticatedSmallWinsRoute
+  AuthenticatedTeamNewRoute: typeof AuthenticatedTeamNewRoute
   AuthenticatedTodayRoute: typeof AuthenticatedTodayRoute
   AuthenticatedTrailRoute: typeof AuthenticatedTrailRoute
   AuthenticatedWrappedRoute: typeof AuthenticatedWrappedRoute
@@ -696,6 +716,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedSeasonsRoute: AuthenticatedSeasonsRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedSmallWinsRoute: AuthenticatedSmallWinsRoute,
+  AuthenticatedTeamNewRoute: AuthenticatedTeamNewRoute,
   AuthenticatedTodayRoute: AuthenticatedTodayRoute,
   AuthenticatedTrailRoute: AuthenticatedTrailRoute,
   AuthenticatedWrappedRoute: AuthenticatedWrappedRoute,

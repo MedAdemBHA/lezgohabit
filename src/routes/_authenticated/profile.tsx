@@ -1,4 +1,5 @@
 import { ManageCommunity } from "@/components/lezgo/community/moderation";
+import { TeamCta } from "@/components/lezgo/team-cta";
 import { BuddyIcon, CompassIcon, FirstGoIcon, PerfectIcon, WinsIcon } from "@/components/icons/feature-icons";
 import { StickerLoading } from "@/components/lezgo/launch/loading";
 import { pageHead } from "@/lib/page-head";
@@ -253,8 +254,9 @@ function ProfilePage() {
           <CompassIcon size={36} />
           <h2 className="app-section-title">{t("challengeHistory.noActive")}</h2>
           <p className="text-[15px] font-semibold">{t("challengeHistory.noActiveBody")}</p>
+          <TeamCta />
           <Link to="/start" className="block">
-            <StickerButton block variant="lime">
+            <StickerButton block variant="secondary">
               {t("challengeHistory.pickNext")}
             </StickerButton>
           </Link>

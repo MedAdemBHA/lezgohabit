@@ -1,4 +1,5 @@
 import { AppStatus } from "@/components/lezgo/app-status";
+import { TeamCta } from "@/components/lezgo/team-cta";
 import { CompassIcon } from "@/components/icons/feature-icons";
 import { CrewRetryBanner } from "@/components/lezgo/today/crew-retry-banner";
 import {
@@ -582,6 +583,7 @@ function Today() {
   if (!season)
     return (
       <AppShell title={t("nav.today")}>
+        <TeamCta />
         <section className="app-surface today-start-card">
           <CompassIcon size={29} />
           <h2 className="app-section-title">{t("challengeHistory.noActive")}</h2>
