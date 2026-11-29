@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { isPrivateHabit } from "@/lib/teams";
 import { challengeEntryQuery, isPrivateChallenge } from "@/lib/challenge-history";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
@@ -54,14 +55,17 @@ function SmallWins() {
   >;
   const safe = shareableWins(selected, profile?.faith_public ?? false);
   const words = pickCaption(safe, winCaptions, captions, `${uid}|${today}`, caption);
-  const loggedWins = hs.data && ds.data ? prefilledWins(hs.data, ds.data.checkins) : [];
+  // Private team habits never reach a share card or the feed.
+  const shareable = (hs.data ?? []).filter((h) => !isPrivateHabit(h));
+  const loggedWins = hs.data && ds.data ? prefilledWins(shareable, ds.data.checkins) : [];
   // Suggestions are the player's own logged habits; generic wins live under "other wins".
   const suggestions: WinKey[] = loggedWins;
   const day = season ? Math.max(1, daysBetween(season.starts_on, today) + 1) : 1;
   useEffect(() => {
     if (!hs.data || !ds.data || initialized.current === sid) return;
     initialized.current = sid;
-    if (!touched.current) setSelected(prefilledWins(hs.data, ds.data.checkins));
+    if (!touched.current)
+      setSelected(prefilledWins(hs.data.filter((h) => !isPrivateHabit(h)), ds.data.checkins));
   }, [hs.data, ds.data, sid]);
   async function share() {
     if (!card.current) return;

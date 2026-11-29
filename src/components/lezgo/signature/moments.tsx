@@ -163,7 +163,7 @@ export function TodayMoments({
       <BottomSheet
         open={!!isRisk}
         onClose={() => void dismiss()}
-        title={t("batch8.riskTitle", { n: missing.length })}
+        title={t("batch8.riskTitle", { n: missing.length, count: missing.length })}
       >
         <div className="risk-countdown num">
           {pad(time.h)}:{pad(time.m)}:{pad(time.s)}
@@ -236,7 +236,10 @@ export function TodayMoments({
                     ? t("batch8.welcome")
                     : moment === "trophy"
                       ? t("batch8.of", { n: data.days_done, total: data.length })
-                      : t("batch8.finish", { n: Math.max(0, data.length - data.day) })
+                      : t("batch8.finish", {
+                          n: Math.max(0, data.length - data.day),
+                          count: Math.max(0, data.length - data.day),
+                        })
               }
               className="moment-heading"
             />
@@ -260,7 +263,7 @@ export function TodayMoments({
               {moment === "first"
                 ? t("batch8.firstBody")
                 : moment === "comeback"
-                  ? t("batch8.comebackBody", { n: data.missed })
+                  ? t("batch8.comebackBody", { n: data.missed, count: data.missed })
                   : moment === "finish"
                     ? t("batch8.finishBody")
                     : ""}

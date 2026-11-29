@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from "react";
-import { Check, ChevronRight, Plus } from "lucide-react";
+import { Check, ChevronRight, Lock, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { UserHabit, HabitPoints } from "@/lib/data";
 import { habitColor } from "@/lib/today-rules";
@@ -26,6 +26,7 @@ export function HabitTile({
   value,
   completion,
   review = false,
+  privateHabit = false,
   points,
   pop,
   onTap,
@@ -37,6 +38,8 @@ export function HabitTile({
   completion: number;
   /** The server held this entry for fair-play review; it scores nothing until approved. */
   review?: boolean;
+  /** A private personal habit in a team: only the player sees it. */
+  privateHabit?: boolean;
   points: HabitPoints | undefined;
   pop: boolean;
   onTap: () => void;
@@ -149,7 +152,12 @@ export function HabitTile({
         <HabitIcon habitKey={key} name={habit.template?.icon ?? null} className="size-7" />
       </span>
       <span className="today-habit-bottom">
-        <span className="habit-name">{habitName(habit, t, i18n.language)}</span>
+        <span className="habit-name">
+          {habitName(habit, t, i18n.language)}
+          {privateHabit && (
+            <Lock size={12} className="ms-1 inline" aria-label={t("teams.privateBadge")} />
+          )}
+        </span>
         <span className="habit-rule" id={detailsId}>
           {review ? t("todayDesign.heldTile") : rule}
         </span>

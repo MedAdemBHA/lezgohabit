@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
 import { loc } from "@/lib/i18n";
-import { funnelQuery, stepRate } from "@/lib/product-events";
+import { funnelQuery, stepRate, teamHealthQuery } from "@/lib/product-events";
 import { Num } from "../ui";
 
 /** Per-challenge funnel and day-7 retention, crew vs solo (admin_funnel is admin-checked). */
@@ -25,6 +25,7 @@ export function AdminFunnel() {
   const [picked, setPicked] = useState("");
   const seasonId = picked || seasons.data?.[0]?.id || "";
   const funnel = useQuery(funnelQuery(seasonId));
+  const health = useQuery(teamHealthQuery);
   const f = funnel.data;
   const steps = f
     ? ([
@@ -93,6 +94,19 @@ export function AdminFunnel() {
             ))}
           </div>
         </>
+      )}
+      {health.data && (
+        <div className="rounded-[14px] bg-card p-3 sticker-border">
+          <p className="text-[13px] font-bold">{t("funnel.teamHealth")}</p>
+          <Num className="text-[28px] font-extrabold">{health.data.share}%</Num>
+          <p className="text-[12px] font-semibold">
+            {t("funnel.teamHealthDetail", {
+              healthy: health.data.healthy,
+              eligible: health.data.eligible,
+              teams: health.data.teams,
+            })}
+          </p>
+        </div>
       )}
     </section>
   );

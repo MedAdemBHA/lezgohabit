@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { teamSummaryQuery } from "@/lib/teams";
+import { TeamRecap } from "@/components/lezgo/team/team-recap";
 import { useRankVisibility } from "@/lib/rank-thresholds";
 import { ProgressExtras } from "@/components/lezgo/progress-extras";
 import { localHour, useNow } from "@/lib/time";
@@ -39,6 +41,7 @@ function ChallengesPage() {
   const selected = entries.find((entry) => entry.season_id === selectedSeason);
   const { profile } = useBase();
   const selectedRanks = useRankVisibility(uid, selected?.season_id ?? "", profile?.country_code);
+  const selectedTeam = useQuery(teamSummaryQuery(uid, selected?.season_id ?? ""));
   const pct = (n: number) => `${Math.round(Number(n) || 0)}%`;
 
   return (
@@ -126,16 +129,15 @@ function ChallengesPage() {
               label={t("challengeHistory.perfectDays")}
               value={<Num>{selected.perfect_days}</Num>}
             />
-            <Stat
-              icon={<Trophy size={18} />}
-              label={t("challengeHistory.rank")}
-              value={
-                selected.rank &&
-                (selected.kind === "official" ? selectedRanks.country : selectedRanks.challenge)
-                  ? `#${selected.rank}`
-                  : "—"
-              }
-            />
+            {/* No rank tile at all when a rank would say nothing (too few players). */}
+            {!!selected.rank &&
+              (selected.kind === "official" ? selectedRanks.country : selectedRanks.challenge) && (
+                <Stat
+                  icon={<Trophy size={18} />}
+                  label={t("challengeHistory.rank")}
+                  value={`#${selected.rank}`}
+                />
+              )}
           </section>
 
           <section className="mt-4 space-y-2">
@@ -177,6 +179,11 @@ function ChallengesPage() {
             >
               {t("challengeHistory.surrender")}
             </StickerButton>
+          )}
+          {selectedTeam.data && (
+            <div className="mt-4">
+              <TeamRecap seasonId={selected.season_id} summary={selectedTeam.data} />
+            </div>
           )}
           <ChallengeSurrenderSheet
             seasonId={selected.season_id}

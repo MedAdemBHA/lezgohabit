@@ -107,7 +107,7 @@ function Invite() {
           <h1>{challenge.name}</h1>
           <p>{t("batch6.days", { n: challenge.days })} · {formatDayMonth(challenge.starts_on, lang)} – {formatDayMonth(challenge.ends_on, lang)}</p>
           <p>{t("batch6.creatorLabel", { name: challenge.creator.startsWith("@") ? challenge.creator : `@${challenge.creator}` })}</p>
-          <Num>{t("batch6.members", { n: challenge.members })}</Num>
+          <Num>{t("batch6.members", { n: challenge.members, count: challenge.members })}</Num>
           <div className="challenge-preview-habits">
             {challenge.habits.map((habit) => <article key={habit.key} className="sticker rounded-[14px] bg-card p-3 text-start">
               <strong>{loc(habit.name, lang)}</strong>
@@ -123,7 +123,27 @@ function Invite() {
           <h1>{crew.name}</h1>
           <p>{loc(crew.event, lang)} · {formatDayMonth(crew.starts_on, lang)} – {formatDayMonth(crew.ends_on, lang)}</p>
           <Num>{code.toUpperCase()}</Num>
-          <p>{t("batch6.crewInviteNote")}</p>
+          {crew.team_type ? (
+            <>
+              {crew.members != null && crew.max_members != null && (
+                <Num>{t("teams.inviteMembers", { n: crew.members, max: crew.max_members })}</Num>
+              )}
+              <div className="challenge-preview-habits">
+                {(crew.habits ?? []).map((habit) => (
+                  <article key={habit.key} className="sticker rounded-[14px] bg-card p-3 text-start">
+                    <strong>{loc(habit.name, lang)}</strong>
+                    <p className="text-[13px] font-semibold">
+                      {habit.target}
+                      {habit.unit ? ` ${unitLabel(t, habit.unit)}` : ""}
+                    </p>
+                  </article>
+                ))}
+              </div>
+              <p>{t("teams.inviteNote")}</p>
+            </>
+          ) : (
+            <p>{t("batch6.crewInviteNote")}</p>
+          )}
           <ClientOnly fallback={<p className="font-extrabold">{blocked ? t(blocked) : t("crew.joinBtn")}</p>}>
             <InviteActions code={code} challenge={null} blocked={blocked} lang={lang} />
           </ClientOnly>

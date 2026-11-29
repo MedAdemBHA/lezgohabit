@@ -378,7 +378,7 @@
 .rank-sub { font-size:12px; font-weight:600; color:var(--color-design-muted); }
 .rank-movement { display:grid; place-items:center; min-width:26px; height:26px; border:2px solid var(--ink); border-radius:7px; font-size:12px; font-weight:800; }
 .pinned-rank { position:fixed; bottom:calc(96px + env(safe-area-inset-bottom,0px)); z-index:35; inset-inline:0; width:100%; max-width:440px; padding-inline:18px; margin-inline:auto; }
-.crew-name { font-size:56px; font-weight:800; line-height:.95; overflow-wrap:anywhere; text-transform:uppercase; }
+.crew-name { font-size:36px; font-weight:800; line-height:1.1; overflow-wrap:anywhere; }
 .crew-sync { background:var(--ink); color:var(--card); border-radius:22px; padding:16px 18px; box-shadow:calc(var(--sx)*1.25) 5px 0 var(--orange); }
 .sync-segment { height:16px; min-width:0; flex:1; border:2px solid var(--card); border-radius:7px; }
 .detail-member { display:flex; min-height:58px; align-items:center; gap:10px; padding:6px 12px; border-radius:18px; }

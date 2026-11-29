@@ -42,11 +42,19 @@ already exists for crews.
   never reach team views.
 - Excluded from the public catalogue (not featured/public) and from the creator dashboard.
 
-## Later tasks
+## Status
 
-T5 private extras on join · T6 team view counts shared habits only · T7 team total from shared
-habits · T8 round recap + "go again" · T9 owner leaves → longest-standing member · T10 "create a
-team" as the first action · T11 team analytics.
+| Task | Where |
+|---|---|
+| T1 design | this note |
+| T2–T4 data model, presets, create in one screen | `0087_teams.sql`, `/team-new` |
+| T5 private habits | `add_private_habit` / `remove_private_habit`; `crew_today`, `crew_activity`, `_best_habit_stat`, `wrapped_summary` filter `shared`; Small Wins skips private habits; invite preview shows habits + member count only (`0088`) |
+| T6 team view on Today | crew status (P3.2) now counts shared habits only |
+| T7 team summary | `team_summary`: days together (everyone finished every shared habit) + each member's consistency on shared habits; crew details |
+| T8 round end | recap on Today (round over) and in history; `team_go_again` creates one next round, `team_join_next` for everyone else |
+| T9 leaving | existing `leave_crew` hands ownership to the longest-standing member; results stay in history |
+| T10 first screen | "Create a team" first on Today/Me without a challenge and on `/start` |
+| T11 analytics | `team_created`, `team_member_joined`, `team_round_finished`, `team_restarted`; admin day-14 team health |
 
 ## Known limit
 

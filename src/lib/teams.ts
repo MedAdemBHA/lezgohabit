@@ -82,3 +82,66 @@ export async function createTeam(input: {
   if (error) throw error;
   return data as CreatedTeam;
 }
+
+/** T7 team summary (team_summary, membership-checked on the server). Null when not a team. */
+export type TeamSummary = {
+  team_type: TeamType["key"];
+  name: string;
+  crew_id: string;
+  starts_on: string;
+  ends_on: string;
+  ended: boolean;
+  days_together: number;
+  days_played: number;
+  members: {
+    user_id: string;
+    name: string;
+    avatar_url: string | null;
+    role: string;
+    consistency: number;
+  }[];
+  next_code: string | null;
+  is_owner: boolean;
+};
+
+export const teamSummaryQuery = (uid: string, seasonId: string) =>
+  queryOptions({
+    queryKey: ["teamSummary", uid, seasonId],
+    enabled: !!uid && !!seasonId,
+    retry: false,
+    queryFn: async () => {
+      const { data, error } = await rpc("team_summary", { _season_id: seasonId });
+      if (error) {
+        // Before migration 0088 the function doesn't exist: behave as "not a team".
+        if (/team_summary|function/i.test(error.message)) return null;
+        throw error;
+      }
+      return (data ?? null) as TeamSummary | null;
+    },
+  });
+
+/** T5: a personal habit only its owner sees; it counts for their own score, never the team's. */
+export async function addPrivateHabit(key: string) {
+  const { error } = await rpc("add_private_habit", { _key: key });
+  if (error) throw error;
+}
+export async function removePrivateHabit(id: string) {
+  const { error } = await rpc("remove_private_habit", { _id: id });
+  if (error) throw error;
+}
+
+/** T8: start (or join) the next round of an ended team with the same habits. */
+export async function teamGoAgain(seasonId: string) {
+  const { data, error } = await rpc("team_go_again", { _season_id: seasonId });
+  if (error) throw error;
+  return data as { code: string; joined: boolean };
+}
+export async function teamJoinNext(seasonId: string) {
+  const { error } = await rpc("team_join_next", { _season_id: seasonId });
+  if (error) throw error;
+}
+
+/** A user_habits row is shared with the team unless explicitly private (shared = false). */
+export function isPrivateHabit(habit: unknown) {
+  return (habit as { shared?: boolean } | null)?.shared === false;
+}

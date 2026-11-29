@@ -201,7 +201,10 @@ function Trail() {
                 <p>
                   {data.day >= Math.ceil(data.length / 2)
                     ? t("ux.halfwayReached")
-                    : t("batch8.away", { n: fmt(Math.ceil(data.length / 2) - data.day) })}
+                    : t("batch8.away", {
+                        n: fmt(Math.ceil(data.length / 2) - data.day),
+                        count: Math.ceil(data.length / 2) - data.day,
+                      })}
                 </p>
               </div>
             </div>
@@ -230,15 +233,17 @@ function Trail() {
               </div>
             )}
             {data.crew.length ? (
-              data.crew
-                .slice(0, 2)
-                .map((c) => (
-                  <p key={c.id}>
-                    {c.day === data.day
-                      ? t("batch8.withYou", { handle: c.handle, day: c.day })
-                      : t("batch8.behind", { handle: c.handle, n: Math.max(0, data.day - c.day) })}
-                  </p>
-                ))
+              data.crew.slice(0, 2).map((c) => (
+                <p key={c.id}>
+                  {c.day === data.day
+                    ? t("batch8.withYou", { handle: c.handle, day: c.day })
+                    : t("batch8.behind", {
+                        handle: c.handle,
+                        n: Math.max(0, data.day - c.day),
+                        count: Math.max(0, data.day - c.day),
+                      })}
+                </p>
+              ))
             ) : (
               <p>{t("batch8.alone")}</p>
             )}

@@ -1,4 +1,7 @@
 import { AppStatus } from "@/components/lezgo/app-status";
+import { isPrivateHabit, teamSummaryQuery } from "@/lib/teams";
+import { TeamRecap } from "@/components/lezgo/team/team-recap";
+import { PrivateHabits } from "@/components/lezgo/team/private-habits";
 import { TeamCta } from "@/components/lezgo/team-cta";
 import { CompassIcon } from "@/components/icons/feature-icons";
 import { CrewRetryBanner } from "@/components/lezgo/today/crew-retry-banner";
@@ -121,6 +124,7 @@ function Today() {
   const revision = useRef(0);
   const bossOn = useFeature("bosses");
   const entryKind = useQuery({ ...challengeEntryQuery(uid, sid) });
+  const team = useQuery(teamSummaryQuery(uid, sid));
   const [inviteOpen, setInviteOpen] = useState(false);
   /** Once per challenge, after the first successful log in a shared challenge. */
   function offerFirstInvite() {
@@ -630,6 +634,7 @@ function Today() {
         onOpen={() => setScoringOpen(true)}
       />
       {closed && <p className="today-banner bg-card">{t("todayDesign.dayClosed")}</p>}
+      {closed && team.data && <TeamRecap seasonId={sid} summary={team.data} />}
       {day.error && (
         <StickerButton variant="secondary" onClick={() => void day.refetch()}>
           {t("common.error")} · {t("todayDesign.retry")}
@@ -651,6 +656,7 @@ function Today() {
                     value={Number(byHabit.get(h.id)?.value ?? 0)}
                     completion={completion(h, byHabit.get(h.id))}
                     review={isHeld(byHabit.get(h.id))}
+                    privateHabit={isPrivateHabit(h)}
                     points={points.get(h.id)}
                     pop={popId === h.id}
                     onTap={() => tap(h)}
@@ -694,6 +700,7 @@ function Today() {
           <p>{t("today.noHabits")}</p>
         </div>
       )}
+      {team.data && !closed && <PrivateHabits habits={list} />}
       {entryKind.isSuccess && !isPrivateChallenge(entryKind.data) && (
         <TodayCrewStrip uid={uid} seasonId={sid} />
       )}

@@ -49,3 +49,16 @@ export const funnelQuery = (seasonId: string) =>
 export function stepRate(part: number, whole: number) {
   return whole > 0 ? Math.round((100 * part) / whole) : 0;
 }
+
+export type TeamHealth = { eligible: number; healthy: number; share: number; teams: number };
+
+/** T11: share of teams with at least 3 members logging a shared habit on day 14. */
+export const teamHealthQuery = queryOptions({
+  queryKey: ["adminTeamHealth"],
+  retry: false,
+  queryFn: async () => {
+    const { data, error } = await rpc("admin_team_health");
+    if (error) throw error;
+    return data as TeamHealth;
+  },
+});
